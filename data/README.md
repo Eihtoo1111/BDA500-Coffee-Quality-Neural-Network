@@ -28,7 +28,7 @@ curl -L -o data/raw/robusta_data_cleaned.csv https://raw.githubusercontent.com/j
 
 | Name | Type | Definition |
 |---|---|---|
-| `quality_tier` | categorical (3 classes) | **Low / Medium / High**, engineered from `Total.Cup.Points`. Cut-offs: `Low < ___ ≤ Medium < ___ ≤ High` *(team to finalize; compute on the training split only)* |
+| `quality_tier` | categorical (3 classes) | **Low / Medium / High**, engineered from `Total.Cup.Points`. Equal thirds of the training scores: **Low ≤ 81.67 < Medium ≤ 83.17 < High** |
 
 ---
 

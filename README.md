@@ -49,13 +49,12 @@ See [`data/README.md`](data/README.md) for download steps and the data dictionar
 - **Loss:** `CrossEntropyLoss` (with class weights if the tiers are imbalanced)
 - **Model family:** feed-forward MLP (PyTorch)
 
-### ⚠️ Design decisions for the team to finalize
+### ✅ Design decisions
 
-1. **Tier cut-offs.** Choose either quantile-based tiers (tertiles of `Total.Cup.Points`, computed on the **training split only**) or fixed SCA-style cut-offs. Record the final thresholds here: `Low < ___ ≤ Medium < ___ ≤ High`.
-2. **Target leakage.** `Total.Cup.Points` is the **sum** of the sensory scores (Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean.Cup, Sweetness, Cupper.Points). Using all of them as inputs lets the model rebuild the target almost exactly. Decide which feature set to use and justify it in the report:
-   - **Option A (no leakage):** origin + processing + physical attributes only (country, region, altitude, processing method, variety, moisture, defects, color, harvest year).
-   - **Option B (partial):** Option A plus a subset of sensory scores, with the reasoning written up.
-3. **Species.** Robusta has only ~28 rows. Keep it as a feature, or filter to Arabica only.
+1. **Tier cut-offs: equal thirds.** The training scores are split into three groups of about the same size: **Low ≤ 81.67 < Medium ≤ 83.17 < High**. The cut-offs are computed on the training split only.
+2. **Target leakage: no sensory scores.** `Total.Cup.Points` is the **sum** of the sensory scores (Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean.Cup, Sweetness, Cupper.Points), so none of them are used as inputs. The inputs are moisture, category one and two defects, quakers, altitude, country, region, variety, processing method and color.
+3. **Species:** both Arabica and Robusta are kept, but species is not used as an input.
+4. **Cleaning:** the one record with a score of 0 is removed, and altitudes of 0 m or below, or above 4,000 m, are treated as missing.
 
 ---
 
@@ -70,7 +69,7 @@ BDA500-Coffee-Quality-Neural-Network/
 │   ├── README.md              ← download steps + data dictionary (deliverable #3)
 │   └── raw/                   ← original CSV (not synthetic)
 ├── notebooks/
-│   └── Coffee_Quality_NN.ipynb  ← main notebook, Q1–Q15 + member experiments (deliverable #1)
+│   └── BDA500_Project2_Coffee_Quality.ipynb  ← combined team notebook, Q1–Q15 + all member experiments (deliverable #1)
 ├── src/                       ← shared helper code (dataset class, training loop, plotting)
 ├── results/
 │   └── figures/               ← exported plots for the report
@@ -126,7 +125,9 @@ BDA500-Coffee-Quality-Neural-Network/
 - [ ] **Q14** Test-set evaluation: Accuracy, Precision, Recall, F1, Confusion Matrix, ROC-AUC (one-vs-rest)
 - [ ] **Q15** Model A (baseline MLP) vs. Model B (enhanced MLP): compare and evaluate generalizability
 
-> Suggested owners for Q1–Q7 and Q11–Q15 are listed in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md). Adjust as the team agrees.
+> Who wrote each question is listed in [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) and at the top of every code cell in the notebook.
+>
+> **Run the notebook in Google Colab:** [open it from GitHub](https://colab.research.google.com/github/Eihtoo1111/BDA500-Coffee-Quality-Neural-Network/blob/main/notebooks/BDA500_Project2_Coffee_Quality.ipynb), then choose *Runtime > Run all*.
 
 ---
 
@@ -149,7 +150,7 @@ git clone https://github.com/Eihtoo1111/BDA500-Coffee-Quality-Neural-Network.git
 cd BDA500-Coffee-Quality-Neural-Network
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-jupyter notebook notebooks/Coffee_Quality_NN.ipynb
+jupyter notebook notebooks/BDA500_Project2_Coffee_Quality.ipynb
 ```
 
 Use a fixed random seed (`SEED = 42`) everywhere so everyone's experiments are comparable.
